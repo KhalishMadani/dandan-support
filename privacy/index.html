@@ -76,6 +76,8 @@
     line-height: 1.2;
   }
   p { margin: 0 0 12px; color: var(--muted); }
+  h3 { font-size: 17px; margin: 20px 0 6px; }
+  ul { margin: 0 0 12px; padding-left: 22px; color: var(--muted); }
   a { color: var(--black); font-weight: 600; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   footer {
     background: var(--black);
@@ -96,37 +98,63 @@
       <a class="back" href="../">&larr; Back to Support</a>
     </div>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: 11 November 2026</p>
+    <p class="meta">Effective date: 26 November 2026</p>
   </div>
 </header>
 
 <main>
   <div class="wrap">
     <div class="summary">
-      <strong>In short:</strong> dandan has no account, no advertising, no analytics and no tracking. The app does not connect to a server. Your camera and face data stay on your phone.
+      <strong>In short:</strong> dandan has no account, no advertising, no analytics and no tracking. The app does not connect to a server. Face data is processed on your phone and never leaves it.
     </div>
 
-    <h2>Camera and face tracking</h2>
-    <p>dandan uses the front camera and ARKit face tracking to show makeup on your face live. This runs on your device in real time. Face data, face meshes and camera frames are not stored, not uploaded, and not used for marketing, advertising or data mining, in line with Apple's App Store Review Guideline 5.1.2(vi).</p>
-    <p>The camera can also photograph a makeup palette so you can pick a colour. That image is not saved or uploaded.</p>
+    <h2 id="face-data">1. Face Data (TrueDepth camera)</h2>
 
-    <h2>Photos</h2>
-    <p>Photos you take in the app (the desired look and your result) stay in memory while you use the flow and are cleared when you finish. They leave the app only if you choose to share them or save them to your Photos library. dandan asks for permission only to add photos to your library.</p>
+    <h3 id="face-data-collect">1.1 What we collect</h3>
+    <p>dandan uses Apple's ARKit face tracking, which uses the TrueDepth camera on supported iPhone and iPad models. While a camera screen is open, the app receives from ARKit: a 3D mesh of the shape of your face, the position and angle of your head, the positions of your eyes, and expression values (for example how much you are smiling, blinking, opening your mouth or raising your eyebrows). We call this "Face Data".</p>
 
-    <h2>Data stored on your device</h2>
-    <p>dandan stores only app settings, for example that you have seen the welcome screens, in your device's settings storage (UserDefaults). This is not sent anywhere.</p>
+    <h3 id="face-data-use">1.2 How we use it</h3>
+    <p>Face Data is used only to:</p>
+    <ul>
+      <li>draw virtual makeup (blush, eyebrows, eyeliner, lips, concealer, contour, face paint) on your face in the live camera view and keep it in place as you move;</li>
+      <li>show the step-by-step tutorial guides in the right place on your face;</li>
+      <li>compare the photo of your try-on look with the photo of your finished makeup and give feedback on placement and shade.</li>
+    </ul>
+    <p>Face Data is not used to identify or recognise anyone, to unlock or authenticate anything, for advertising, for marketing, for analytics, for profiling, for data mining, or to train any machine-learning model, in line with Apple's App Store Review Guideline 5.1.2(vi).</p>
 
-    <h2>Third parties</h2>
-    <p>dandan has no third-party analytics, advertising or tracking. The app includes open-source libraries that run on your device.</p>
+    <h3 id="face-data-processing">1.3 Where it is processed</h3>
+    <p>All Face Data is processed on your device, in real time. The app has no account, no server and no network features: Face Data is never uploaded, sent or transmitted off your device by the app.</p>
 
-    <h2>Children</h2>
+    <h3 id="face-data-storage">1.4 What is stored, and for how long</h3>
+    <p>Live Face Data is kept in your device's memory only while the camera is in use and is discarded when the camera screen closes. The raw face mesh is never saved.</p>
+    <p>When you finish a look and receive feedback, the app saves that look to "My Looks" on your device: the photo of your try-on look, the photo of your result, and a small file of measurements derived from Face Data for that photo (sampled points on the face in millimetres, the colours at those points, head angles and expression values). These measurements are used only so "Try again" can score a new attempt against the same look. They are stored in the app's private storage on your device, protected by iOS Data Protection (readable only while your device is unlocked) and excluded from iCloud and device backups.</p>
+
+    <h3 id="face-data-deletion">1.5 Deletion</h3>
+    <p>Saved looks, including their photos and measurements, stay on your device until you delete them. You can delete a look at any time in My Looks (long-press the look, then Delete). Deleting the app deletes all saved looks and all Face Data with it.</p>
+
+    <h3 id="face-data-sharing">1.6 Sharing and disclosure</h3>
+    <p>We do not share Face Data with anyone, including third parties, service providers or Apple. We do not sell it. The app uses Google's MediaPipe library, which runs entirely on your device and sends no data anywhere. A photo leaves your device only if you choose to share or save it yourself; Face Data is never included.</p>
+
+    <h2 id="palette">2. Palette camera</h2>
+    <p>The camera can also photograph a makeup palette so you can pick a colour. That image is not saved or uploaded; only the colour you pick is kept.</p>
+
+    <h2 id="photos">3. Photos</h2>
+    <p>Photos of a look you finish are kept in My Looks on your device, as described in section 1.4, until you delete them. Photos leave the app only if you choose to share them or save them to your Photos library. dandan asks for permission only to add photos to your library.</p>
+
+    <h2 id="device-data">4. Other data stored on your device</h2>
+    <p>dandan also stores app settings in your device's settings storage (UserDefaults): for example your language, that you have seen the welcome screens and tips, and your last Try On choices (style, shade and strength). These contain no Face Data and are not sent anywhere.</p>
+
+    <h2 id="third-parties">5. Third parties</h2>
+    <p>dandan has no third-party analytics, advertising or tracking. The app includes open-source libraries (such as Google's MediaPipe) that run on your device and send no data.</p>
+
+    <h2 id="children">6. Children</h2>
     <p>dandan does not knowingly collect personal information from anyone, including children.</p>
 
-    <h2>Changes</h2>
+    <h2 id="changes">7. Changes</h2>
     <p>If this policy changes, we will post the new version on this page and update the effective date.</p>
 
-    <h2>Contact</h2>
-    <p>Questions about this policy: <a href="mailto:dandanappledeveloperacademy@gmail.com">dandanappledeveloperacademy@gmail.com</a></p>
+    <h2 id="contact">8. Contact</h2>
+    <p>Questions about this policy or about Face Data: <a href="mailto:dandanappledeveloperacademy@gmail.com">dandanappledeveloperacademy@gmail.com</a></p>
   </div>
 </main>
 
